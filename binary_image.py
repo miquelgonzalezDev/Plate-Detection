@@ -30,3 +30,67 @@ def binarise(original_image):
     #result_image =
 
     return result_image
+
+
+import os
+
+
+def test_binarize():
+    """Función de prueba para binarise en todas las imágenes del directorio 'fotos'."""
+    # Directorio que contiene las imágenes
+    image_dir = 'fotos'
+    image_extensions = ['.jpg', '.jpeg', '.png', '.bmp', '.tiff']
+
+    try:
+        files = os.listdir(image_dir)
+    except FileNotFoundError:
+        print(f"Error: No se encontró el directorio '{image_dir}'")
+        return
+
+    # Filtrar solo archivos de imagen
+    image_files = [f for f in files if os.path.splitext(f)[1].lower() in image_extensions]
+
+    if not image_files:
+        print(f"No se encontraron imágenes en el directorio '{image_dir}'")
+        return
+
+    # Procesar cada imagen
+    for img_file in image_files:
+        image_path = os.path.join(image_dir, img_file)
+        image = cv2.imread(image_path)
+
+        if image is None:
+            print(f"Error: No se pudo cargar la imagen {image_path}")
+            continue
+
+        print(f"Procesando: {img_file}")
+
+        # Binarizar la imagen
+        binary_image = binarise(image)
+
+        # Asegurarse de que ambas imágenes tengan el mismo número de canales para concatenarlas
+        if len(image.shape) == 3 and len(binary_image.shape) == 2:
+            # Convertir la imagen binaria a 3 canales
+            binary_display = cv2.cvtColor(binary_image, cv2.COLOR_GRAY2BGR)
+        else:
+            binary_display = binary_image
+
+        # Redimensionar si las imágenes son de diferentes tamaños
+        if image.shape[:2] != binary_display.shape[:2]:
+            binary_display = cv2.resize(binary_display, (image.shape[1], image.shape[0]))
+
+        # Combinar imágenes horizontalmente
+        combined_image = np.hstack((image, binary_display))
+
+        # Crear ventana y configurarla para mostrar a tamaño normal
+        window_name = f'Original y Binaria - {img_file}'
+        cv2.namedWindow(window_name, cv2.WINDOW_NORMAL)
+        cv2.imshow(window_name, combined_image)
+
+        # Ajustar el tamaño de la ventana para ver la imagen completa
+        cv2.resizeWindow(window_name, combined_image.shape[1] // 2, combined_image.shape[0] // 2)
+        cv2.waitKey(0)
+        cv2.destroyAllWindows()
+
+if __name__ == '__main__':
+    test_binarize()
