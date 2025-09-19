@@ -3,7 +3,7 @@
 Created on 15/09/2025
 By: Miquel Gonzalez
 """
-from image_filters import gray_scale, gaussian_blur, otsu_threshold, threshold_binary, invert_colors, hsv_filter
+from image_filters import gray_scale, gaussian_blur, otsu_threshold, threshold_binary, invert_colors, hsv_filter, cleaner, encontrar_matricula
 import cv2
 import numpy as np
 
@@ -33,7 +33,6 @@ def binarise(original_image):
 
 
 import os
-
 
 def test_binarize():
     """Función de prueba para binarise en todas las imágenes del directorio 'fotos'."""
@@ -92,5 +91,42 @@ def test_binarize():
         cv2.waitKey(0)
         cv2.destroyAllWindows()
 
+def test_encontrar_matriculas():
+    """Función de prueba para encontar_matriculas en todas las imágenes del directorio 'fotos'."""
+    # Directorio que contiene las imágenes
+    image_dir = 'fotos'
+    image_extensions = ['.jpg', '.jpeg', '.png', '.bmp', '.tiff']
+
+    try:
+        files = os.listdir(image_dir)
+    except FileNotFoundError:
+        print(f"Error: No se encontró el directorio '{image_dir}'")
+
+    # Filtrar solo archivos de imagen
+    image_files = [f for f in files if os.path.splitext(f)[1].lower() in image_extensions]
+
+    if not image_files:
+        print(f"No se encontraron imágenes en el directorio '{image_dir}'")
+
+    # Procesar cada imagen
+    for img_file in image_files:
+        image_path = os.path.join(image_dir, img_file)
+        image = cv2.imread(image_path)
+
+        # Binarizar la imagen
+        binary_image = binarise(image)
+        
+        # # Prueba de mejora de contornos con morfología
+        # kernel = cv2.getStructuringElement(cv2.MORPH_RECT, (5,5))
+        # image = cv2.morphologyEx(binary_image, cv2.MORPH_OPEN, kernel)
+
+        # # Prueba de mejora de contornos con función hecha a mano (resultados lentos)
+        image = cleaner(binary_image, 21) 
+
+        # Llamar a la función de encontrar matrículas
+        rect = encontrar_matricula(image)
+        print(rect)
+
 if __name__ == '__main__':
-    test_binarize()
+    # test_binarize()
+    test_encontrar_matriculas()
