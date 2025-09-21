@@ -1,0 +1,26 @@
+<annotation>
+	<folder>val</folder>
+	<filename>20250912_120717.jpg</filename>
+	<path>C:\Users\adria\Desktop\PSIV2\Psiv2-Plate\dataset\images\val\20250912_120717.jpg</path>
+	<source>
+		<database>Unknown</database>
+	</source>
+	<size>
+		<width>4000</width>
+		<height>2252</height>
+		<depth>3</depth>
+	</size>
+	<segmented>0</segmented>
+	<object>
+		<name>license_plate</name>
+		<pose>Unspecified</pose>
+		<truncated>0</truncated>
+		<difficult>0</difficult>
+		<bndbox>
+			<xmin>916</xmin>
+			<ymin>1012</ymin>
+			<xmax>1810</xmax>
+			<ymax>1291</ymax>
+		</bndbox>
+	</object>
+</annotation>

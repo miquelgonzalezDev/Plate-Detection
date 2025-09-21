@@ -1,0 +1,26 @@
+<annotation>
+	<folder>train</folder>
+	<filename>IMG-20250912-WA0018.jpg</filename>
+	<path>C:\Users\adria\Desktop\PSIV2\Psiv2-Plate\dataset\images\train\IMG-20250912-WA0018.jpg</path>
+	<source>
+		<database>Unknown</database>
+	</source>
+	<size>
+		<width>1600</width>
+		<height>1204</height>
+		<depth>3</depth>
+	</size>
+	<segmented>0</segmented>
+	<object>
+		<name>license_plate</name>
+		<pose>Unspecified</pose>
+		<truncated>0</truncated>
+		<difficult>0</difficult>
+		<bndbox>
+			<xmin>519</xmin>
+			<ymin>459</ymin>
+			<xmax>723</xmax>
+			<ymax>519</ymax>
+		</bndbox>
+	</object>
+</annotation>

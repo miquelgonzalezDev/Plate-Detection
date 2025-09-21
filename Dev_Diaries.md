@@ -14,6 +14,7 @@
 
 #### Tareas Testeadas:
 - Binarización básica de las imagenes C-19/09
+- Modelo básico de YOLO
 
 #### Tareas Terminadas
 
@@ -21,3 +22,18 @@
 
 #### Sesión Cristian 19/09:
 He estado trabajando en mejorar la binarización y la búsqueda de contornos para disminuir el ruido al buscar la matricula. He implementado 3 funciones que funcionan juntas para mejorar la imagen binaria, con buenos resultados observables pero sin pruebas de mejor eficiencia a la hora de encontrar matrículas y con grandes costos de rendimiento. También he implementado la función de busqueda de matrículas (lo siento Miquel pero está debajo de las otras funciones asi que tendrás que scrollear). Funciona? Sí. Bien? No. Encuentra matriculas pero se distrae fácilmente, he estado tocando parámetros y cambiando cosas, no se si lo he apuntado todo en la función. También he dejado la primera versión de la función por si quereis intentar mejorarla desde el baseline. 
+
+### Sesión Adri 21/09:
+pip install labelImg
+pip install ultralytics
+creo que no instalé ninguna más
+
+-dentro de yolo:
+fotos_split es para hacer train (80%) y test (20%) en la carpeta dataset/images. Se necesita hacer el label de license_plate, entonces eso también va dentro de dataset, pero en labels.para crear las labels me instalé labelImg, el programa está mal hecho default así que un video de yt random me explicó como solucionarlo. Estoy ahora mismo diciéndole al modelo lo que son las license plate pa que lo sepa. Una vez hechos los XML, se pasan a txt para que los lea YOLO, y ahora sí procedo a hacer un primer train del modelo.
+-dentro de dataset:
+imágenes y labels por separado, repartidas en train y test.
+-dentro de runs: 
+info. de qué tal ha ido el train (métricas, resultados de predicciones como ejemplos, etc.)
+-runs/detect/train/train/weights/best.pt --> modelo entrenadito papi, lo siguiente es hacer fotos completamente nuevas a modo de test (ya que solo teníamos train/val porque había pocas imágenes). En fin, tras un rato de averiguar cosas, cambio los paths a paths relativos y hago push. NOTA: el YOLOv11.1.pt es el base de YOLO con los labels default del COCO database (car, person, etc.). Se llama así pq pensaba que era el bueno pero no es, en vdd se llamaba yolov11n.pt.
+
+P.D. MUCHÍSIMO CÓDIGO CON ASISTENCIA DE IA... por ejemplo, a la hora de guardar una imagen random con la que porbar si funciona el modelo, cambiaba los colores y eso me ha ayudado a resolverlo. 
