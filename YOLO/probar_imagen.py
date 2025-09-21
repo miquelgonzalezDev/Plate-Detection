@@ -10,7 +10,7 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
 # relative (project-root) paths
 weights = str(PROJECT_ROOT / "runs" / "detect" / "train" / "weights" / "best.pt")
-img_path = str(PROJECT_ROOT / "fotos" / "PRUEBA.jpg")
+img_path = str(PROJECT_ROOT / "fotos" / "PRUEBA2.jpg")
 out_dir = PROJECT_ROOT / "runs" / "detect" / "from_use"
 
 # checks

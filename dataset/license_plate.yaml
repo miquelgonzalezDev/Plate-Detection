@@ -1,4 +1,4 @@
-train: C:/Users/adria/Desktop/PSIV2/Psiv2-Plate/dataset/images/train
-val: C:/Users/adria/Desktop/PSIV2/Psiv2-Plate/dataset/images/val
+train: images/train
+val: images/val
 nc: 1
 names: ['license_plate']   
