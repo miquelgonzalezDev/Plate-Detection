@@ -1,0 +1,19 @@
+{
+  "image_name": "PRUEBA2.jpg",
+  "image_path": "C:\\Users\\mique\\OneDrive\\Escritorio\\Proyectos\\Psiv2-Plate\\fotos\\PRUEBA2.jpg",
+  "detections": [
+    {
+      "detection_id": 0,
+      "class": "license_plate",
+      "confidence": 0.9643031358718872,
+      "bbox": {
+        "x1": 501.065673828125,
+        "y1": 338.7860412597656,
+        "x2": 630.3224487304688,
+        "y2": 371.1852722167969,
+        "width": 129.25677490234375,
+        "height": 32.39923095703125
+      }
+    }
+  ]
+}

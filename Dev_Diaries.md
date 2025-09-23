@@ -6,10 +6,12 @@
 - Pese a que las explicaciones no sean malas, siempre es mejor dar detalles sobre el funcionamiento del código en el mismo codigo. Utiliza el diario para datos generales, indicaciones de posibles acciones para el futuro y comentarios sobre los resultados obtenidos.
 
 ### Lista de tareas:
+-Funncion que guarde las coordenadas de todas las matrículas en un json (o que guarde una por una y las vaya añadiendo al json) M-23/09
+- Funcion que segmente una por na las matriculasy  guarde los segmentos para depsues hacer OCR M-23/09
 #### Tareas empezadas:
 - Función de Encontrar mátriculas C-19/09
 - Mejoras en la binarización, definición de contornos y disminución de ruido C-19/09
-
+- Funcion de segmentación matrícula M-23/09
 #### Tareas Completadas:
 
 #### Tareas Testeadas:
@@ -37,3 +39,10 @@ info. de qué tal ha ido el train (métricas, resultados de predicciones como ej
 -runs/detect/train/train/weights/best.pt --> modelo entrenadito papi, lo siguiente es hacer fotos completamente nuevas a modo de test (ya que solo teníamos train/val porque había pocas imágenes). En fin, tras un rato de averiguar cosas, cambio los paths a paths relativos y hago push. NOTA: el YOLOv11.1.pt es el base de YOLO con los labels default del COCO database (car, person, etc.). Se llama así pq pensaba que era el bueno pero no es, en vdd se llamaba yolov11n.pt.
 
 P.D. MUCHÍSIMO CÓDIGO CON ASISTENCIA DE IA... por ejemplo, a la hora de guardar una imagen random con la que porbar si funciona el modelo, cambiaba los colores y eso me ha ayudado a resolverlo. 
+
+### Sesión Miquel 23/09:
+He trabajado en segmentar matrículas. Primero cree una funcion en probar_imagen.py que guarda las coordenadas de las matrículas en un json.
+Después hice las funciones de segmentar experimentales y visuales. No están bien del todo, ya que no se adaptan bien a las matrículas al tener un espacio
+grande entre la primera letra y las demás.
+
+Explicaré mas a fondo en la siguiente sesión o editaré este mismo comentario cuando este finalizado correctamente.
