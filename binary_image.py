@@ -3,7 +3,7 @@
 Created on 15/09/2025
 By: Miquel Gonzalez
 """
-from image_filters import gray_scale, gaussian_blur, otsu_threshold, threshold_binary, invert_colors, hsv_filter, cleaner, encontrar_matricula
+from image_filters import gray_scale, gaussian_blur, otsu_threshold, threshold_binary, invert_colors, hsv_filter
 import cv2
 import numpy as np
 
@@ -91,42 +91,78 @@ def test_binarize():
         cv2.waitKey(0)
         cv2.destroyAllWindows()
 
-def test_encontrar_matriculas():
-    """Función de prueba para encontar_matriculas en todas las imágenes del directorio 'fotos'."""
-    # Directorio que contiene las imágenes
-    image_dir = 'fotos'
-    image_extensions = ['.jpg', '.jpeg', '.png', '.bmp', '.tiff']
 
-    try:
-        files = os.listdir(image_dir)
-    except FileNotFoundError:
-        print(f"Error: No se encontró el directorio '{image_dir}'")
+# Funciones con el objetivo de eliminar ruido y contornos muy grandes, no eliminan las letras
+"""
+El último cambio efectuado ha sido pasar de cambiar solo el pixel i a toda la cadena, 
+hay que testear performance en cuanto a resultados porque creo que no es buena. Por lo
+poco que he mirado, cambiar toda la cadena en una de las dos funciones es mejor que en 
+ninguna, pero hacerlo en las dos es peor. A lo mejor se puede hacer en las dos pero 
+bajando la 'width'. Si alguien testea godete jeje.
+"""
+def cleaner(image, width = 21):
+    """
+    Mejora los contrnos de una imagen binaria eliminando cadenas blancas sucesivas
+    que exceden la anchura especificada en el parámetro 'width'.
+    """
+    # Llamamos a las funciones de limpieza por separado
+    final = clean_rows(image, width)
+    transformer = clean_columns(image, width)
 
-    # Filtrar solo archivos de imagen
-    image_files = [f for f in files if os.path.splitext(f)[1].lower() in image_extensions]
+    # Unimos los resultados con quedandonos con todos los pixeles blancos de ambas imagenes
+    final = cv2.bitwise_or(final, transformer)
+    return final
+def clean_rows(image, width = 21):
+    """
+    Explora la imagen por filas, eliminando cadenas de pixeles blancos de más
+    de 'width' de largo.
+    """
+    # Seteamos una copia de la imagen original y los valores que usaremos durante toda la función
+    result = image.copy()
+    lenght = len(image[0])
+    start = int(width/2)
+    finish = lenght - start - 1
 
-    if not image_files:
-        print(f"No se encontraron imágenes en el directorio '{image_dir}'")
+    # Creamos un bucle que explora la imagen fila a fila comprobando si hay cadenas de pixeles
+    for row in range(len(image)):
+        for i in range(start, finish):
+            if image[row][i] == 255:
+                first = i - start
+                last = i + start
+                correct = True
+                for j in range(first, last):
+                    if image[row][j] != 255: # Si un pixel de la cadena es negro no cambiamos la cadena
+                        correct = False
+                        break
+                if correct: # Si ningun pixel era negro, se cambia la cadena
+                    # result[row][i] = 0
+                    for j in range(first, last):
+                        result[row][j] = 0
+    return result
+def clean_columns(image, width = 21):
+    """
+    Explora la imagen por columnas, eliminando cadenas de pixeles blancos de más
+    de 'width' de largo.
+    """
+    # Seteamos una copia de la imagen original y los valores que usaremos durante toda la función
+    result = image.copy()
+    lenght = len(image)
+    start = int(width/2)
+    finish = lenght - start - 1
 
-    # Procesar cada imagen
-    for img_file in image_files:
-        image_path = os.path.join(image_dir, img_file)
-        image = cv2.imread(image_path)
-
-        # Binarizar la imagen
-        binary_image = binarise(image)
-        
-        # # Prueba de mejora de contornos con morfología
-        # kernel = cv2.getStructuringElement(cv2.MORPH_RECT, (5,5))
-        # image = cv2.morphologyEx(binary_image, cv2.MORPH_OPEN, kernel)
-
-        # # Prueba de mejora de contornos con función hecha a mano (resultados lentos)
-        image = cleaner(binary_image, 21) 
-
-        # Llamar a la función de encontrar matrículas
-        rect = encontrar_matricula(image)
-        print(rect)
-
-if __name__ == '__main__':
-    # test_binarize()
-    test_encontrar_matriculas()
+    # Creamos un bucle que explora la imagen columna a columna comprobando si hay cadenas de pixeles
+    for column in range(len(image[0])):
+        for i in range(start, finish):
+            if image[i][column] == 255:
+                first = i - start
+                last = i + start
+                correct = True
+                for j in range(first, last):
+                    if image[j][column] != 255: # Si un pixel de la cadena es negro no cambiamos la cadena
+                        correct = False
+                        break
+                if correct: # Si ningun pixel era negro, se cambia la cadena
+                    # result[i][column] = 0
+                    for j in range(first, last):
+                        result[j][column] = 0
+    return result

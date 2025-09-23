@@ -102,42 +102,7 @@ def clean_columns(image, width = 21):
                         result[j][column] = 0
     return result
 
-# Funciones con filtros geometricos basicos que encuentran las matriculas
-def encontrar_matricula(img):
-    # Buscar contornos
-    contours, _ = cv2.findContours(img, cv2.RETR_TREE, cv2.CHAIN_APPROX_SIMPLE)
 
-    mejor_rect = None
-    mejor_area = 0
-
-    for cnt in contours:
-        x, y, w, h = cv2.boundingRect(cnt)
-        area = w * h
-        aspect_ratio = w / float(h) if h > 0 else 0
-
-        # Filtros típicos para una matrícula (ajusta según tus imágenes)
-        if 2 < aspect_ratio < 6 and area > mejor_area:
-            epsilon = 0.02 * cv2.arcLength(cnt, True)
-            approx = cv2.approxPolyDP(cnt, epsilon, True)
-
-            if len(approx) == 4:
-                mejor_area = area
-                mejor_rect = (x, y, w, h)
-
-    # Dibujar el rectángulo encontrado
-    img_color = cv2.cvtColor(img, cv2.COLOR_GRAY2BGR)
-    if mejor_rect:
-        x, y, w, h = mejor_rect
-        cv2.rectangle(img_color, (x, y), (x+w, y+h), (0, 255, 0), 2)
-
-    # Mostrar resultados
-    print(mejor_area)
-    cv2.namedWindow("Posible matricula", cv2.WINDOW_NORMAL)
-    cv2.imshow("Posible matricula", img_color)
-    cv2.waitKey(0)
-    cv2.destroyAllWindows()
-
-    return mejor_rect
 # def encontrar_matricula(path_imagen): # Esta es antes de intentar mejorarla, BASELINE
 #     # Cargar la imagen binaria
 #     img = cv2.imread(path_imagen, cv2.IMREAD_GRAYSCALE)
