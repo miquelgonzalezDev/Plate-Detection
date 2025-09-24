@@ -17,7 +17,7 @@
 #### Tareas Testeadas:
 - Binarización básica de las imagenes C-19/09
 - Modelo básico de YOLO
-
+- Funcion de segmentación matrícula M-23/09 / M-24/09
 #### Tareas Terminadas
 
 ### Diario de Trabajo:
@@ -46,3 +46,7 @@ Después hice las funciones de segmentar experimentales y visuales. No están bi
 grande entre la primera letra y las demás.
 
 Explicaré mas a fondo en la siguiente sesión o editaré este mismo comentario cuando este finalizado correctamente.
+
+### Sesión Miquel 24/09:
+Arreglado la función de segmentar matrículas. Falta transfomrar las imagenes para quitar el angulado(o usar yolo para la segmentación).
+Es imperativo hacer un buen proceso main que haga todo linearmente. La función que crea los jsons con las coordenadas esta en probar_imagen.py del Diaz.
