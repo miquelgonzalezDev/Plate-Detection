@@ -50,3 +50,6 @@ Explicaré mas a fondo en la siguiente sesión o editaré este mismo comentario 
 ### Sesión Miquel 24/09:
 Arreglado la función de segmentar matrículas. Falta transfomrar las imagenes para quitar el angulado(o usar yolo para la segmentación).
 Es imperativo hacer un buen proceso main que haga todo linearmente. La función que crea los jsons con las coordenadas esta en probar_imagen.py del Diaz.
+
+### Mini-sesión en clase de todos :3 26/09
+Aspect ratio añadido en los criterios de las áreas segmentadas.

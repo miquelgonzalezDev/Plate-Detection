@@ -47,13 +47,14 @@ def segment_license_plate(image, bbox, num_segments=7):
 
     # Filtrar componentes por área (eliminar ruido)
     min_area = 50  # Área mínima para considerar un carácter
-    max_area = (binary_plate.shape[0] * binary_plate.shape[1]) // 3  # Área máxima
+    max_area = (binary_plate.shape[0] * binary_plate.shape[1]) // 5  # Área máxima
 
     valid_components = []
     for i in range(1, num_labels):  # Saltar el fondo (etiqueta 0)
         area = stats[i, cv2.CC_STAT_AREA]
-        if min_area <= area <= max_area:
-            x, y, w, h = stats[i, cv2.CC_STAT_LEFT:cv2.CC_STAT_TOP + 3]
+        x, y, w, h = stats[i, cv2.CC_STAT_LEFT:cv2.CC_STAT_TOP + 3]
+        ratio = h / w
+        if (min_area <= area <= max_area) and 1.5 < ratio < 3:
             valid_components.append({
                 'label': i,
                 'x': x, 'y': y, 'w': w, 'h': h,
@@ -207,8 +208,8 @@ def main():
     """Función principal para probar la segmentación."""
     # Rutas de ejemplo
     PROJECT_ROOT = Path(__file__).resolve().parent
-    json_path = PROJECT_ROOT / "runs" / "detect" / "from_use" / "PRUEBA2_detections.json"
-    image_path = PROJECT_ROOT / "fotos" / "PRUEBA2.jpg"
+    json_path = PROJECT_ROOT / "runs" / "detect" / "from_use" / "PRUEBA_detections.json"
+    image_path = PROJECT_ROOT / "fotos" / "PRUEBA.jpg"
 
     # Verificar que los archivos existen
     if not json_path.exists():
