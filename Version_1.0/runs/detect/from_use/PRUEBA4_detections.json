@@ -1,0 +1,19 @@
+{
+  "image_name": "PRUEBA4.jpg",
+  "image_path": "C:\\Users\\HP\\Documents\\Universitat\\PSIV2\\Psiv2-Plate\\fotos\\PRUEBA4.jpg",
+  "detections": [
+    {
+      "detection_id": 0,
+      "class": "license_plate",
+      "confidence": 0.5842534303665161,
+      "bbox": {
+        "x1": 76.7788314819336,
+        "y1": 101.28158569335938,
+        "x2": 171.91314697265625,
+        "y2": 161.57383728027344,
+        "width": 95.13431549072266,
+        "height": 60.29225158691406
+      }
+    }
+  ]
+}

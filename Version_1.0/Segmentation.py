@@ -145,6 +145,7 @@ def create_segments_display(segments):
             cv2.line(display_image, (separator_x, 0), (separator_x, 39), (128, 128, 128), 1)
 
     return display_image
+
 def process_license_plate_segmentation(image_path, json_path):
     """
     Procesa una imagen y su archivo JSON de detecciones para segmentar matrículas.
@@ -207,8 +208,8 @@ def process_license_plate_segmentation(image_path, json_path):
 def main():
     """Función principal para probar la segmentación."""
     # Rutas de ejemplo
-    PROJECT_ROOT = Path(__file__).resolve().parent
-    json_path = PROJECT_ROOT / "runs" / "detect" / "from_use" / "PRUEBA_detections.json"
+    PROJECT_ROOT = Path(__file__).resolve().parent.parent
+    json_path = PROJECT_ROOT / "Version_1.0" / "runs" / "detect" / "from_use" / "PRUEBA_detections.json"
     image_path = PROJECT_ROOT / "fotos" / "PRUEBA.jpg"
 
     # Verificar que los archivos existen

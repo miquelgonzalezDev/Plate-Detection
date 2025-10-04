@@ -6,12 +6,12 @@ import numpy as np
 import json
 
 # compute project root so all paths are relative and portable
-PROJECT_ROOT = Path(__file__).resolve().parent.parent
+PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
 
 # relative (project-root) paths
-weights = str(PROJECT_ROOT / "runs" / "detect" / "train" / "weights" / "best.pt")
+weights = str(PROJECT_ROOT / "Version_1.0" / "runs" / "detect" / "train" / "weights" / "best.pt")
 img_path = str(PROJECT_ROOT / "fotos" / "PRUEBA.jpg")
-out_dir = PROJECT_ROOT / "runs" / "detect" / "from_use"
+out_dir = PROJECT_ROOT / "Version_1.0" / "runs" / "detect" / "from_use"
 
 # checks
 if not Path(weights).exists():
@@ -23,7 +23,7 @@ model = YOLO(weights)
 print("Model class names:", model.names)
 
 # predict (lower conf to show small plates)
-results = model.predict(source=img_path, imgsz=640, conf=0.05, iou=0.45, device="cpu", save=False)
+results = model.predict(source=img_path, imgsz=640, conf=0.05, iou=0.5, device="cpu", save=False)
 
 r = results[0]
 boxes = getattr(r, "boxes", None)

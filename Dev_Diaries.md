@@ -53,3 +53,6 @@ Es imperativo hacer un buen proceso main que haga todo linearmente. La función 
 
 ### Mini-sesión en clase de todos :3 26/09
 Aspect ratio añadido en los criterios de las áreas segmentadas.
+
+#### Sesión Cristian 04/10:
+He juntado todo el trabajo antiguo hecho en una versión 1.0 (he cambiado los paths para que todo funcione) y he creado una versión 2.0 con archivos modificados de la primera para que todo funcione alrededor de un "main.py". Las funciones en la 2.0 están cambiadas, he cogido el probar imagen de la carpeta "YOLO" de la primera versión y lo he convertido en una función. Después he cogido la segmentación y he cambiado un par de cosas para que funcione mejor (todos los cambios se pueden ver comparando las dos versiones). También he eliminado la necesidad de usar JSONs entre funciones y ahora es todo un pipeline. En la versión 2.0 solo estan los archivos y funcoines necesarios para el funcionamiento del "main.py".
