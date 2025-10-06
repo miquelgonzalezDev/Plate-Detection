@@ -8,16 +8,24 @@
 ### Lista de tareas:
 -Funncion que guarde las coordenadas de todas las matrículas en un json (o que guarde una por una y las vaya añadiendo al json) M-23/09
 - Funcion que segmente una por na las matriculasy  guarde los segmentos para depsues hacer OCR M-23/09
+- Funcion que haga reconcimiento de texto usando SVM, KNN y otros modelos M-07/10
 #### Tareas empezadas:
 - Función de Encontrar mátriculas C-19/09
 - Mejoras en la binarización, definición de contornos y disminución de ruido C-19/09
 - Funcion de segmentación matrícula M-23/09
+- Función de OCR M-07/10
+- 
 #### Tareas Completadas:
-
+- Función de Encontrar mátriculas C-19/09
+- Mejoras en la binarización, definición de contornos y disminución de ruido C-19/09
+- Funcion de segmentación matrícula M-23/09
+- Función de OCR M-07/10
 #### Tareas Testeadas:
 - Binarización básica de las imagenes C-19/09
 - Modelo básico de YOLO
 - Funcion de segmentación matrícula M-23/09 / M-24/09
+- Función de OCR M-07/10
+
 #### Tareas Terminadas
 
 ### Diario de Trabajo:
@@ -56,3 +64,12 @@ Aspect ratio añadido en los criterios de las áreas segmentadas.
 
 #### Sesión Cristian 04/10:
 He juntado todo el trabajo antiguo hecho en una versión 1.0 (he cambiado los paths para que todo funcione) y he creado una versión 2.0 con archivos modificados de la primera para que todo funcione alrededor de un "main.py". Las funciones en la 2.0 están cambiadas, he cogido el probar imagen de la carpeta "YOLO" de la primera versión y lo he convertido en una función. Después he cogido la segmentación y he cambiado un par de cosas para que funcione mejor (todos los cambios se pueden ver comparando las dos versiones). También he eliminado la necesidad de usar JSONs entre funciones y ahora es todo un pipeline. En la versión 2.0 solo estan los archivos y funcoines necesarios para el funcionamiento del "main.py".
+
+#### Sesión Miquel 06-07/10:
+He craedo la funcion de ocr. Utiliza easyocr. Instalar con pip install easyocr.
+He creadlo la version 3.0 del proyecto. En esta version se encuentra todo el codigo necesario para hacer todo el proceso de detección, segmentación y ocr. En el
+main normal esta el proceso de Cristian mas el ocr nuevo. En fullmain esta el proceso para todas las imagenes y guardando la imagen con el ocr en cada matricula para 
+ver como funciona(en general bien)
+Las imagenes segmentedas ahora son 100x5' en vez de 40x20 para que el ocr funcione mejor.(esto es lo que mas diferencia hizo)
+
+Queda por hacer: Funcion de test/ Funcion entrenando SVM u otro modelo para comparar resultados y ver si mejora el ocr.
