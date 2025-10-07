@@ -105,7 +105,7 @@ def main():
     """Procesa todas las imágenes en la carpeta fotos."""
     # Rutas
     fotos_dir = PROJECT_ROOT / "fotos"
-    output_dir = PROJECT_ROOT / "resultadosv3"
+    output_dir = PROJECT_ROOT / "resultadosv31"
     weights = PROJECT_ROOT / "Version_3.0" / "YOLO" / "best.pt"
 
     # Validar rutas

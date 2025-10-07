@@ -174,8 +174,8 @@ def process_license_plate_segmentation(image_path, bbox):
     # Mostrar segmentos individuales estandarizados
     if segments:
         segments_display = create_segments_display(segments)
-        cv2.namedWindow(f'Caracteres (40x20)', cv2.WINDOW_NORMAL)
-        cv2.imshow(f'Caracteres (40x20)', segments_display)
+        cv2.namedWindow(f'Caracteres (100x50)', cv2.WINDOW_NORMAL)
+        cv2.imshow(f'Caracteres (100x50)', segments_display)
 
     cv2.waitKey(0)
     cv2.destroyAllWindows()

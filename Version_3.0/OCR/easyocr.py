@@ -9,10 +9,10 @@ reader = easyocr.Reader(['es', 'en'], gpu=False)  # Cambiar a gpu=True si tienes
 
 def recognize_character(segment_image, char_position):
     """
-    Reconoce un carácter a partir de una imagen segmentada (40x20).
+    Reconoce un carácter a partir de una imagen segmentada (100x50).
 
     Args:
-        segment_image: Imagen en escala de grises o BGR de tamaño 40x20.
+        segment_image: Imagen en escala de grises o BGR de tamaño 100x50.
         char_position: Posición del carácter en la matrícula (0-6).
 
     Returns:
@@ -26,7 +26,7 @@ def recognize_character(segment_image, char_position):
     if char_position < 4:  # Primeros 4 caracteres: dígitos
         allowlist = '0123456789'
     else:  # Últimos 3 caracteres: letras
-        allowlist = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'
+        allowlist = 'BCDFGHJKLMNPRSTVWXYZ'
 
     # Realizar OCR en el segmento con allowlist
     results = reader.readtext(segment_image,
