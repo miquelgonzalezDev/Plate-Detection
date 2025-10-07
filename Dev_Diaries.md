@@ -70,6 +70,6 @@ He craedo la funcion de ocr. Utiliza easyocr. Instalar con pip install easyocr.
 He creadlo la version 3.0 del proyecto. En esta version se encuentra todo el codigo necesario para hacer todo el proceso de detección, segmentación y ocr. En el
 main normal esta el proceso de Cristian mas el ocr nuevo. En fullmain esta el proceso para todas las imagenes y guardando la imagen con el ocr en cada matricula para 
 ver como funciona(en general bien)
-Las imagenes segmentedas ahora son 100x5' en vez de 40x20 para que el ocr funcione mejor.(esto es lo que mas diferencia hizo)
+Las imagenes segmentedas ahora son 100x50 en vez de 40x20 para que el ocr funcione mejor.(esto es lo que mas diferencia hizo)
 
 Queda por hacer: Funcion de test/ Funcion entrenando SVM u otro modelo para comparar resultados y ver si mejora el ocr.
