@@ -77,3 +77,6 @@ Queda por hacer: Funcion de test/ Funcion entrenando SVM u otro modelo para comp
 Avanzada V3. Creada la funcion para generar el dataset artifdicial mediante la tipografa (en charactersplate). Entrenados los modelos
 con el dataset en create_models. El main ahora te deja escoger si quieres usar easyocr o los modelos entrenados.
 En segmentacion cambie la forma de las imagenes a 22*36 ya que era el tamaño de la tipografia y asi no se deforman las letras.
+
+#### Sesión Adri 08/10
+He creado el license_plat_truth que tiene el filename y la matricula real para poder compararlas con las predicciones y poder generar todas las métricas. También hice la validacion para el ocr y los 3 otros modelos.
