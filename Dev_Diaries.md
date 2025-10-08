@@ -14,7 +14,7 @@
 - Mejoras en la binarización, definición de contornos y disminución de ruido C-19/09
 - Funcion de segmentación matrícula M-23/09
 - Función de OCR M-07/10
-- 
+- Modelos simples de SVM y KNN y rf M-08/10
 #### Tareas Completadas:
 - Función de Encontrar mátriculas C-19/09
 - Mejoras en la binarización, definición de contornos y disminución de ruido C-19/09
@@ -73,3 +73,7 @@ ver como funciona(en general bien)
 Las imagenes segmentedas ahora son 100x50 en vez de 40x20 para que el ocr funcione mejor.(esto es lo que mas diferencia hizo)
 
 Queda por hacer: Funcion de test/ Funcion entrenando SVM u otro modelo para comparar resultados y ver si mejora el ocr.
+#### Sesión Miquel 08/10:
+Avanzada V3. Creada la funcion para generar el dataset artifdicial mediante la tipografa (en charactersplate). Entrenados los modelos
+con el dataset en create_models. El main ahora te deja escoger si quieres usar easyocr o los modelos entrenados.
+En segmentacion cambie la forma de las imagenes a 22*36 ya que era el tamaño de la tipografia y asi no se deforman las letras.

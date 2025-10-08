@@ -7,7 +7,6 @@ import cv2
 import numpy as np
 from pathlib import Path
 from binary_image import binarise
-
 def segment_license_plate(image, bbox, num_segments=7):
     """
     Segmenta una matrícula utilizando componentes conectados.
@@ -55,7 +54,7 @@ def segment_license_plate(image, bbox, num_segments=7):
     # Ordenar componentes por posición horizontal (de izquierda a derecha)
     valid_components.sort(key=lambda comp: comp['x'])
 
-    # Extraer segmentos y estandarizar tamaño a 50x100
+    # Extraer segmentos y estandarizar tamaño a 22x36
     segments = []
     segment_coords = []
 
@@ -65,8 +64,8 @@ def segment_license_plate(image, bbox, num_segments=7):
         # Extraer el segmento del carácter
         char_segment = binary_plate[y:y + h, x:x + w]
 
-        # Estandarizar tamaño a 50x100
-        standardized_segment = cv2.resize(char_segment, (50, 100))
+        # Estandarizar tamaño a 22x36 (ancho x alto)
+        standardized_segment = cv2.resize(char_segment, (22, 36))
 
         segments.append(standardized_segment)
         segment_coords.append((x, y, x + w, y + h))
