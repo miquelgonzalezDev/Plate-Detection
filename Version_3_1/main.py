@@ -14,9 +14,32 @@ from segmentation import *
 from OCR.easyocr import recognize_character
 import time
 import easyocr
+import random
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
+def save_image(image_path, segments, plate_text):
+    output_dir = PROJECT_ROOT / "Version_3_1" / "results"
+    base_name = Path(image_path).stem
+    segments_display = create_segments_display(segments)
+
+    # Añadir caracteres reconocidos sobre cada segmento
+    segments_annotated = segments_display.copy()
+    if len(segments_annotated.shape) == 2:
+        segments_annotated = cv2.cvtColor(segments_annotated, cv2.COLOR_GRAY2BGR)
+
+    current_x = 0
+    segment_spacing = 10
+    for i, char in enumerate(plate_text):
+        # Posición del texto sobre cada segmento
+        text_x = current_x + 30
+        text_y = 40
+        cv2.putText(segments_annotated, char, (text_x, text_y),
+                    cv2.FONT_HERSHEY_SIMPLEX, 1.2, (0, 255, 0), 2, cv2.LINE_AA)
+        current_x += 100 + segment_spacing
+
+    segments_output = output_dir / f"{base_name}_caracteres.jpg"
+    cv2.imwrite(str(segments_output), segments_annotated)
 
 def load_sklearn_models(model):
     """Carga los modelos de sklearn entrenados."""
@@ -76,7 +99,7 @@ def recognize_with_sklearn(segment: np.ndarray, model, char_position: int = -1) 
         return None, 0.0
 
 
-def main(image_path, yolo_model, recognition_mode='ocr', model=None, verbose=True):
+def main(image_path, yolo_model, recognition_mode='ocr', model=None, verbose=True, saving=False):
     """
     Procesa una imagen de matrícula.
 
@@ -96,7 +119,7 @@ def main(image_path, yolo_model, recognition_mode='ocr', model=None, verbose=Tru
         print("\nCargando imagen:")
         print("-" * 70)
 
-    image = cv2.imread(image_path)
+    image = cv2.imread(str(image_path))
     if image is None:
         print(f"✗ Error: No se pudo cargar la imagen {image_path}")
         return
@@ -158,65 +181,85 @@ def main(image_path, yolo_model, recognition_mode='ocr', model=None, verbose=Tru
     # Calcular confianza promedio
     avg_confidence = np.mean(char_confidences) if char_confidences else 0.0
 
-    if verbose:
+    if verbose or saving:
         print("-" * 70)
         print(f"✓ Texto final: {plate_text}")
         print(f"✓ Confianza media: {avg_confidence:.2%}")
         print("=" * 70)
 
-        # Visualizar resultado
-        result_image = visualize_segmentation(
-            image, bbox, segments, binary_plate, segment_coords
-        )
+        # Visualización principal
+        result_image = visualize_segmentation(image, bbox, segments, binary_plate, segment_coords)
 
-        # Añadir texto reconocido a la imagen
-        result_with_text = result_image.copy()
-        text_y = result_with_text.shape[0] - 20
-        cv2.putText(result_with_text, f"Matricula: {plate_text}",
-                    (10, text_y), cv2.FONT_HERSHEY_SIMPLEX,
-                    1.2, (0, 255, 0), 2, cv2.LINE_AA)
-        cv2.putText(result_with_text, f"Modo: {recognition_mode.upper()} | Conf: {avg_confidence:.1%}",
-                    (10, text_y + 30), cv2.FONT_HERSHEY_SIMPLEX,
-                    0.8, (0, 255, 0), 2, cv2.LINE_AA)
+        # Crear vista de segmentos
+        segments_display = create_segments_display(segments) if segments else np.zeros((50, 700), dtype=np.uint8)
 
-        # Mostrar imagen principal con segmentación
-        cv2.imshow(f'Segmentacion de {Path(image_path).name}', result_with_text)
+        # Añadir caracteres reconocidos sobre cada segmento
+        segments_annotated = segments_display.copy()
+        if len(segments_annotated.shape) == 2:
+            segments_annotated = cv2.cvtColor(segments_annotated, cv2.COLOR_GRAY2BGR)
 
-        # Mostrar placa binarizada
-        cv2.namedWindow('Placa Binarizada', cv2.WINDOW_NORMAL)
-        cv2.imshow('Placa Binarizada', binary_plate)
+        current_x = 0
+        segment_spacing = 10
+        for i, char in enumerate(plate_text):
+            text_x = current_x + 30
+            text_y = 40
+            cv2.putText(segments_annotated, char, (text_x, text_y),
+                        cv2.FONT_HERSHEY_SIMPLEX, 1.2, (0, 255, 0), 2, cv2.LINE_AA)
+            current_x += 100 + segment_spacing
 
-        # Mostrar segmentos individuales
-        if segments:
-            segments_display = create_segments_display(segments)
+        # Convertir las imágenes a color si están en escala de grises
+        def to_color(img):
+            return cv2.cvtColor(img, cv2.COLOR_GRAY2BGR) if len(img.shape) == 2 else img
 
-            # Añadir caracteres reconocidos sobre cada segmento
-            segments_annotated = segments_display.copy()
-            if len(segments_annotated.shape) == 2:
-                segments_annotated = cv2.cvtColor(segments_annotated, cv2.COLOR_GRAY2BGR)
+        binary_plate_color = to_color(binary_plate)
+        segments_display_color = to_color(segments_annotated)
+        result_image_color = to_color(result_image)
 
-            current_x = 0
-            segment_spacing = 10
-            for i, char in enumerate(plate_text):
-                text_x = current_x + 30
-                text_y = 40
-                cv2.putText(segments_annotated, char, (text_x, text_y),
-                            cv2.FONT_HERSHEY_SIMPLEX, 1.2, (0, 255, 0), 2, cv2.LINE_AA)
-                current_x += 100 + segment_spacing
+        # Redimensionar todas las imágenes a un mismo ancho (p. ej. 600 px)
+        target_width = 600
+        def resize_to_width(img, target_width):
+            h, w = img.shape[:2]
+            new_h = int(h * target_width / w)
+            return cv2.resize(img, (target_width, new_h))
 
-            cv2.namedWindow('Caracteres Reconocidos', cv2.WINDOW_NORMAL)
-            cv2.imshow('Caracteres Reconocidos', segments_annotated)
+        result_resized = resize_to_width(result_image_color, target_width)
+        binary_resized = resize_to_width(binary_plate_color, target_width)
+        segments_resized = resize_to_width(segments_display_color, target_width)
 
-        cv2.waitKey(0)
-        cv2.destroyAllWindows()
+        # Concatenar las tres imágenes en vertical
+        combined_vertical = cv2.vconcat([result_resized, binary_resized, segments_resized])
+        
+        if saving: 
+            output_dir = PROJECT_ROOT / "Version_3_1" / "results" 
+            output_dir.mkdir(exist_ok=True, parents=True) 
+            output_path = output_dir / f"{image_path.stem}_caracteres.jpg" 
+            cv2.imwrite(str(output_path), combined_vertical)
+
+        if verbose:
+            cv2.namedWindow('Resultado completo', cv2.WINDOW_NORMAL)
+            cv2.imshow('Resultado completo', combined_vertical)
+            cv2.waitKey(0)
+            cv2.destroyAllWindows()
     
-    return plate_text
+    return plate_text, avg_confidence
 
 
 if __name__ == '__main__':
+    # ELEGIR MODO DE RECONOCIMIENTO
+    print("\n" + "=" * 70)
+    print("SELECCIONAR MODO DE FUNCIONAMENTO")
+    print("=" * 70)
+    print("1. Leer una imagen")
+    print("2. Leer imagen aleatoria")
+    print("3. Leer todas las imagenes")
+    print("4. Random Forest")
+    print("=" * 70)
+
+    mode = input("Seleccione una opción (1-4): ").strip()
+
     # Configuración
-    image_path = str(PROJECT_ROOT / "fotos" / "IMG-20250912-WA0016.jpg")
-    weights = str(PROJECT_ROOT / "Version_3_1" / "YOLO" / "best.pt")
+    image_path = PROJECT_ROOT / "fotos" / "PRUEBA.jpg"
+    weights = PROJECT_ROOT / "Version_3_1" / "YOLO" / "best.pt"
 
     # Validar rutas
     if not Path(weights).exists():
@@ -239,12 +282,13 @@ if __name__ == '__main__':
 
     choice = input("Seleccione una opción (1-4): ").strip()
 
-    inicio = time.perf_counter()
-
     if choice == '1':
         # Usar OCR
         # Inicializar el lector OCR para español (y opcionalmente inglés, común en matrículas)
         reader = easyocr.Reader(['es', 'en'], gpu=False, verbose=False)  # Cambiar a gpu=True si tienes CUDA
+
+        inicio = time.perf_counter()
+
         main(image_path, yolo_model, recognition_mode='ocr', model=reader)
 
     elif choice in ['2', '3', '4']:
@@ -266,6 +310,9 @@ if __name__ == '__main__':
             exit(1)
 
         print(f"\n✓ Usando modelo: {model_name}\n")
+
+        inicio = time.perf_counter()
+
         main(image_path, yolo_model,
              recognition_mode='sklearn',
              model=sklearn_model)
