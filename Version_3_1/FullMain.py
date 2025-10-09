@@ -30,7 +30,7 @@ def process_single_image(image_path, model, output_dir):
         return None
 
     # Segmentar caracteres
-    segments, binary_plate, segment_coords = segment_license_plate(image, bbox)
+    segments, binary_plate, segment_coords = segment_license_plate(image, bbox, (50, 100))
     print(f"Caracteres detectados: {len(segments)}")
 
     # Reconocer cada carácter

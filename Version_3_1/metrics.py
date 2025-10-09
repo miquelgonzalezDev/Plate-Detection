@@ -14,7 +14,7 @@ import joblib
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
 # Configuración (ajusta si es necesario)
-DATASET_CSV = PROJECT_ROOT / "dataset" / "license_plate_truth.csv"
+DATASET_CSV = PROJECT_ROOT / "Version_3_1" / "datos_filtrados.csv"
 IMAGES_DIR = PROJECT_ROOT / "fotos"
 WEIGHTS = PROJECT_ROOT / "Version_3_1" / "YOLO" / "best.pt"
 OUT_PNG = PROJECT_ROOT / "Version_3_1" / "reports" / "confusion_matrix_rf.png"
@@ -65,7 +65,7 @@ def predict_plate_text(image_path: str, yolo_model: YOLO, mode: str, skl_model=N
     image = cv2.imread(image_path)
     if image is None:
         return ""
-    segments, _, _ = segment_license_plate(image, bbox)
+    segments, _, _ = segment_license_plate(image, bbox, (100, 50))
     text = []
     for i, seg in enumerate(segments):
         if mode == "ocr":

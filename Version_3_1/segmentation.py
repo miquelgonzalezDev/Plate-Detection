@@ -37,6 +37,7 @@ def segment_license_plate(image, bbox, size, num_segments=7):
 
     # Filtrar componentes por área (eliminar ruido)
     min_area = 50  # Área mínima para considerar un carácter
+    min_area = (binary_plate.shape[0] * binary_plate.shape[1]) // 90
     max_area = (binary_plate.shape[0] * binary_plate.shape[1]) // 5  # Área máxima
 
     valid_components = []
@@ -44,13 +45,18 @@ def segment_license_plate(image, bbox, size, num_segments=7):
         area = stats[i, cv2.CC_STAT_AREA]
         x, y, w, h = stats[i, cv2.CC_STAT_LEFT:cv2.CC_STAT_TOP + 3]
         ratio = h / w
-        if (min_area <= area <= max_area) and 1.5 < ratio < 3:
+        if (min_area <= area <= max_area) and 1.5 < ratio < 7:
             valid_components.append({
                 'label': i,
                 'x': x, 'y': y, 'w': w, 'h': h,
                 'area': area,
                 'centroid': centroids[i]
             })
+
+    # Escoger las 7 mayores areas
+    if len(valid_components) > 7:
+        valid_components.sort(key=lambda comp: comp["area"], reverse=True)
+        valid_components = valid_components[:7]
 
     # Ordenar componentes por posición horizontal (de izquierda a derecha)
     valid_components.sort(key=lambda comp: comp['x'])

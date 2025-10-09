@@ -117,7 +117,7 @@ def main(image_path, yolo_model, recognition_mode='ocr', sklearn_model=None, ver
         print("-" * 70)
 
     if recognition_mode == 'ocr':
-        size = (100, 50)
+        size = (50, 100)
     else:
         size = (22, 36)
     segments, binary_plate, segment_coords = segment_license_plate(image, bbox, size)
@@ -214,7 +214,7 @@ def main(image_path, yolo_model, recognition_mode='ocr', sklearn_model=None, ver
 
 if __name__ == '__main__':
     # Configuración
-    image_path = str(PROJECT_ROOT / "fotos" / "PRUEBA4.jpg")
+    image_path = str(PROJECT_ROOT / "fotos" / "PRUEBA.jpg")
     weights = str(PROJECT_ROOT / "Version_3_1" / "YOLO" / "best.pt")
 
     # Validar rutas
