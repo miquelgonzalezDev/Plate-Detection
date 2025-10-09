@@ -22,7 +22,7 @@ def load_sklearn_models(model):
     """Carga los modelos de sklearn entrenados."""
     models_dir = PROJECT_ROOT / "Version_3_1" / "models" / "modelos_entrenados"
 
-    path = models_dir / model + "_model.pkl"
+    path = models_dir / f"{model}_model.pkl"
 
     if path.exists():
         ret = joblib.load(path)
@@ -215,7 +215,7 @@ def main(image_path, yolo_model, recognition_mode='ocr', model=None, verbose=Tru
 
 if __name__ == '__main__':
     # Configuración
-    image_path = str(PROJECT_ROOT / "fotos" / "PRUEBA.jpg")
+    image_path = str(PROJECT_ROOT / "fotos" / "IMG-20250912-WA0016.jpg")
     weights = str(PROJECT_ROOT / "Version_3_1" / "YOLO" / "best.pt")
 
     # Validar rutas
