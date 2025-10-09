@@ -16,14 +16,14 @@ def apply_augmentations(image: np.ndarray) -> np.ndarray:
     img = image.copy()
 
     # 1. Rotación aleatoria (-15 a +15 grados)
-    angle = random.uniform(-15, 15)
+    angle = random.uniform(-10, 10)
     h, w = img.shape[:2]
     center = (w // 2, h // 2)
     matrix = cv2.getRotationMatrix2D(center, angle, 1.0)
     img = cv2.warpAffine(img, matrix, (w, h), borderValue=0)
 
     # 2. Escalado aleatorio (0.8 a 1.2)
-    scale = random.uniform(0.8, 1.2)
+    scale = random.uniform(0.9, 1.1)
     new_w, new_h = int(w * scale), int(h * scale)
     img = cv2.resize(img, (new_w, new_h))
     # Recortar o añadir padding para mantener tamaño original
