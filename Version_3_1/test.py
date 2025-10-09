@@ -10,6 +10,11 @@ from platefinder import find_plate
 from segmentation import *
 from OCR.easyocr import recognize_character
 import time
+import pandas as pd
+from pathlib import Path
+from main import main, load_sklearn_models
+import easyocr
+from ultralytics import YOLO
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
@@ -71,9 +76,6 @@ def test_preocr():
             output_path = malas / f"resultado_{image_path.stem}.jpg"
         cv2.imwrite(str(output_path), combined_vertical)
 
-import pandas as pd
-from pathlib import Path
-
 def create_df():
     # === RUTAS ===
     imagenes_dir = PROJECT_ROOT / "Version_3_1" / "prueba_preocr3" / "buenas"
@@ -100,5 +102,86 @@ def create_df():
     print(f"✅ CSV filtrado guardado en: {csv_salida}")
     print(f"Filas originales: {len(df)}, Filas filtradas: {len(df_filtrado)}")
 
-test_preocr()
-# create_df()
+def test_model(model, type, truth, fotos, YOLO):
+    m_buenas = 0
+    m_malas = 0
+    s_buenos = 0
+    s_malos = 0
+    for row in truth.itertuples(index=False):
+        image_path = fotos / row[0]
+        plate_text, confidence = main(image_path, YOLO, type, model, verbose=False, saving=False)
+        if plate_text == str(row[1]):
+            m_buenas += 1
+        else:
+            m_malas += 1
+        for pos, simbol in enumerate(str(row[1])):
+            try:
+                if simbol == plate_text[pos]:
+                    s_buenos += 1
+                else:
+                    s_malos += 1
+            except:
+                s_malos += 1
+    m_total = m_buenas + m_malas
+    s_total = s_buenos + s_malos
+    return round(m_buenas/m_total, 2), round(s_buenos/s_total, 2)
+
+def test_models(truth, fotos, YOLO):
+    """
+    Evalúa distintos modelos (OCR y sklearn) comparando sus predicciones
+    con las matrículas reales del DataFrame 'truth'.
+    """
+    print("🧠 Iniciando evaluación de modelos...\n")
+
+    # === Cargar modelos ===
+    reader = easyocr.Reader(['es', 'en'], gpu=False, verbose=False)
+    SVM = load_sklearn_models('svm')
+    KNN = load_sklearn_models('knn')
+    RF  = load_sklearn_models('rf')
+
+    # === Evaluar modelos ===
+    resultados = []
+
+    # OCR (EasyOCR)
+    print("➡️ Probando modelo OCR...")
+    m_acc, s_acc = test_model(reader, "ocr", truth, fotos, YOLO)
+    resultados.append(("EasyOCR", "ocr", m_acc, s_acc))
+
+    # SVM
+    print("➡️ Probando modelo SVM...")
+    m_acc, s_acc = test_model(SVM, "sklearn", truth, fotos, YOLO)
+    resultados.append(("SVM", "sklearn", m_acc, s_acc))
+
+    # KNN
+    print("➡️ Probando modelo KNN...")
+    m_acc, s_acc = test_model(KNN, "sklearn", truth, fotos, YOLO)
+    resultados.append(("KNN", "sklearn", m_acc, s_acc))
+
+    # Random Forest
+    print("➡️ Probando modelo Random Forest...")
+    m_acc, s_acc = test_model(RF, "sklearn", truth, fotos, YOLO)
+    resultados.append(("Random Forest", "sklearn", m_acc, s_acc))
+
+    # === Mostrar resultados ===
+    print("\n📊 RESULTADOS FINALES 📊")
+    print("=" * 60)
+    print(f"{'Modelo':<15} {'Tipo':<10} {'Matrículas OK':>15} {'Símbolos OK':>15}")
+    print("-" * 60)
+
+    for modelo, tipo, m_acc, s_acc in resultados:
+        print(f"{modelo:<15} {tipo:<10} {m_acc:>15.2f} {s_acc:>15.2f}")
+
+    print("=" * 60)
+
+    # Retornar resultados si se quieren usar después
+    return resultados
+
+if __name__ == '__main__':
+    # test_preocr()
+    create_df()
+    # fotos = PROJECT_ROOT / "fotos"
+    # df = pd.read_csv(PROJECT_ROOT / "Version_3_1" / "license_plate_truth.csv")
+    # weights = PROJECT_ROOT / "Version_3_1" / "YOLO" / "best.pt"
+    # yolo_model = YOLO(weights)
+
+    # test_models(df, fotos, yolo_model)
