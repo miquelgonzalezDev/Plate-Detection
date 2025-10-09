@@ -38,8 +38,8 @@ def apply_augmentations(image: np.ndarray) -> np.ndarray:
                                  cv2.BORDER_CONSTANT, value=0)
 
     # 3. Desplazamiento aleatorio
-    shift_x = random.randint(-5, 5)
-    shift_y = random.randint(-5, 5)
+    shift_x = random.randint(-1, 1)
+    shift_y = random.randint(-1, 1)
     matrix = np.float32([[1, 0, shift_x], [0, 1, shift_y]])
     img = cv2.warpAffine(img, matrix, (w, h), borderValue=0)
 

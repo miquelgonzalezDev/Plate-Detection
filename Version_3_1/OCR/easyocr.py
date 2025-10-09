@@ -38,3 +38,39 @@ def recognize_character(reader, segment_image, char_position):
         return text.strip(), confidence
     else:
         return "", 0.0
+
+
+def recognize_with_ocr_direct(plate_roi: np.ndarray, reader) -> tuple:
+    """
+    Reconoce la matrícula completa usando EasyOCR sin segmentación previa.
+
+    Args:
+        plate_roi: Región de interés de la matrícula
+        reader: Lector EasyOCR ya inicializado
+
+    Returns:
+        (texto_matricula, confianza)
+    """
+    try:
+        # Convertir a escala de grises si es necesario
+        if len(plate_roi.shape) == 3:
+            plate_gray = cv2.cvtColor(plate_roi, cv2.COLOR_BGR2GRAY)
+        else:
+            plate_gray = plate_roi
+
+        # Aplicar OCR directamente
+        results = reader.readtext(plate_gray, detail=1)
+
+        if not results:
+            return "", 0.0
+
+        # Obtener el texto con mayor confianza
+        best_result = max(results, key=lambda x: x[2])
+        text = best_result[1].replace(" ", "").upper()
+        confidence = float(best_result[2])
+
+        return text, confidence
+
+    except Exception as e:
+        print(f"Error en OCR directo: {str(e)}")
+        return "", 0.0

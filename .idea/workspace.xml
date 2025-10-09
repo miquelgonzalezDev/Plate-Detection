@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="174d8628-85eb-46fd-a3ec-3e24d97ddceb" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/Version_3_1/OCR/easyocr.py" beforeDir="false" afterPath="$PROJECT_DIR$/Version_3_1/OCR/easyocr.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Version_3_1/models/generate_artificial_dataset.py" beforeDir="false" afterPath="$PROJECT_DIR$/Version_3_1/models/generate_artificial_dataset.py" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Python Script" />
+      </list>
+    </option>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;Miquel44&quot;
+  }
+}</component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/Miquel44/Psiv2-Plate.git&quot;,
+    &quot;accountId&quot;: &quot;bbdeefd3-1387-4032-be52-ce04aadb7839&quot;
+  }
+}</component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 4
+}</component>
+  <component name="ProjectId" id="32kinWvYEA1PVpVMTr2EabtgkQv" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;Python.FullMain.executor&quot;: &quot;Run&quot;,
+    &quot;Python.Segmentation.executor&quot;: &quot;Run&quot;,
+    &quot;Python.SegmentationOG.executor&quot;: &quot;Run&quot;,
+    &quot;Python.create_artifical_training_data.executor&quot;: &quot;Run&quot;,
+    &quot;Python.create_models.executor&quot;: &quot;Run&quot;,
+    &quot;Python.generate_artificial_dataset.executor&quot;: &quot;Run&quot;,
+    &quot;Python.main.executor&quot;: &quot;Run&quot;,
+    &quot;Python.platefinder.executor&quot;: &quot;Run&quot;,
+    &quot;Python.platefinder2.executor&quot;: &quot;Run&quot;,
+    &quot;Python.probar_imagen.executor&quot;: &quot;Run&quot;,
+    &quot;Python.segmentation.executor&quot;: &quot;Run&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
+    &quot;last_opened_file_path&quot;: &quot;C:/Users/mique/OneDrive/Escritorio/Proyectos/Psiv2-Plate&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;com.jetbrains.python.configuration.PyActiveSdkModuleConfigurable&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  }
+}</component>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="C:\Users\mique\OneDrive\Escritorio\Proyectos\Psiv2-Plate" />
+    </key>
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\Users\mique\OneDrive\Escritorio\Proyectos\Psiv2-Plate\Version_3.0\models" />
+    </key>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-js-predefined-d6986cc7102b-6a121458b545-JavaScript-PY-251.25410.159" />
+        <option value="bundled-python-sdk-e0ed3721d81e-36ea0e71a18c-com.jetbrains.pycharm.pro.sharedIndexes.bundled-PY-251.25410.159" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="174d8628-85eb-46fd-a3ec-3e24d97ddceb" name="Changes" comment="" />
+      <created>1757971137831</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1757971137831</updated>
+      <workItem from="1757971138907" duration="4146000" />
+      <workItem from="1758639706153" duration="5270000" />
+      <workItem from="1758737973942" duration="2626000" />
+      <workItem from="1758811106448" duration="2150000" />
+      <workItem from="1759603807897" duration="12000" />
+      <workItem from="1759783774572" duration="6958000" />
+      <workItem from="1759941318390" duration="87000" />
+      <workItem from="1759941416626" duration="6216000" />
+      <workItem from="1760020999326" duration="2091000" />
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="com.intellij.coverage.CoverageDataManagerImpl">
+    <SUITE FILE_PATH="coverage/Psiv2_Plate$FullMain.coverage" NAME="FullMain Coverage Results" MODIFIED="1759792851421" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/Version_3.0" />
+    <SUITE FILE_PATH="coverage/Psiv2_Plate$generate_artificial_dataset.coverage" NAME="generate_artificial_dataset Coverage Results" MODIFIED="1760021211656" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/Version_3_1/models" />
+    <SUITE FILE_PATH="coverage/Psiv2_Plate$create_models.coverage" NAME="create_models Coverage Results" MODIFIED="1759946664896" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/Version_3.0/models" />
+    <SUITE FILE_PATH="coverage/Psiv2_Plate$platefinder2.coverage" NAME="platefinder2 Coverage Results" MODIFIED="1757973348261" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+    <SUITE FILE_PATH="coverage/Psiv2_Plate$platefinder.coverage" NAME="platefinder Coverage Results" MODIFIED="1758640632552" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+    <SUITE FILE_PATH="coverage/Psiv2_Plate$SegmentationOG.coverage" NAME="SegmentationOG Coverage Results" MODIFIED="1758811320460" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+    <SUITE FILE_PATH="coverage/Psiv2_Plate$create_artifical_training_data.coverage" NAME="create_artifical_training_data Coverage Results" MODIFIED="1759791119680" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/Version_3.0/OCR" />
+    <SUITE FILE_PATH="coverage/Psiv2_Plate$main.coverage" NAME="main Coverage Results" MODIFIED="1760026042077" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/Version_3_1" />
+    <SUITE FILE_PATH="coverage/Psiv2_Plate$probar_imagen.coverage" NAME="probar_imagen Coverage Results" MODIFIED="1758746616093" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/YOLO" />
+    <SUITE FILE_PATH="coverage/Psiv2_Plate$Segmentation.coverage" NAME="Segmentation Coverage Results" MODIFIED="1758746758745" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+    <SUITE FILE_PATH="coverage/Psiv2_Plate$segmentation.coverage" NAME="segmentation Coverage Results" MODIFIED="1759946939438" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/Version_3.0" />
+  </component>
+</project>
