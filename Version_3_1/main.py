@@ -258,7 +258,7 @@ if __name__ == '__main__':
     mode = input("Seleccione una opción (1-4): ").strip()
 
     # Configuración
-    image_path = PROJECT_ROOT / "fotos" / "PRUEBA.jpg"
+    image_path = PROJECT_ROOT / "fotos2" / "20251009_175540.jpg"
     weights = PROJECT_ROOT / "Version_3_1" / "YOLO" / "best.pt"
 
     # Validar rutas

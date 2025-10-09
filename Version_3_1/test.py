@@ -14,8 +14,8 @@ import time
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
 def test_preocr():
-    fotos_dir = PROJECT_ROOT / "fotos"
-    output_dir = PROJECT_ROOT / "Version_3_1" / "prueba_preocr4"
+    fotos_dir = PROJECT_ROOT / "fotos2"
+    output_dir = PROJECT_ROOT / "Version_3_1" / "prueba_preocr7_fotos2"
     malas = output_dir / "malas"
     buenas = output_dir / "buenas"
     weights = str(PROJECT_ROOT / "Version_3_1" / "YOLO" / "best.pt")
