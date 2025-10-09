@@ -13,6 +13,7 @@ from platefinder import find_plate
 from segmentation import *
 from OCR.easyocr import recognize_character
 import time
+import easyocr
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
@@ -75,7 +76,7 @@ def recognize_with_sklearn(segment: np.ndarray, model, char_position: int = -1) 
         return None, 0.0
 
 
-def main(image_path, yolo_model, recognition_mode='ocr', sklearn_model=None, verbose=True):
+def main(image_path, yolo_model, recognition_mode='ocr', model=None, verbose=True):
     """
     Procesa una imagen de matrícula.
 
@@ -133,12 +134,12 @@ def main(image_path, yolo_model, recognition_mode='ocr', sklearn_model=None, ver
 
     for i, segment in enumerate(segments):
         if recognition_mode == 'ocr':
-            char, conf = recognize_character(segment, char_position=i)
+            char, conf = recognize_character(model, segment, char_position=i)
         elif recognition_mode == 'sklearn':
-            if sklearn_model is None:
+            if model is None:
                 print("✗ Error: No se proporcionó modelo sklearn")
                 return
-            char, conf = recognize_with_sklearn(segment, sklearn_model, char_position=i)
+            char, conf = recognize_with_sklearn(segment, model, char_position=i)
         else:
             print(f"✗ Modo de reconocimiento no válido: {recognition_mode}")
             return
@@ -242,7 +243,9 @@ if __name__ == '__main__':
 
     if choice == '1':
         # Usar OCR
-        main(image_path, yolo_model, recognition_mode='ocr')
+        # Inicializar el lector OCR para español (y opcionalmente inglés, común en matrículas)
+        reader = easyocr.Reader(['es', 'en'], gpu=False, verbose=False)  # Cambiar a gpu=True si tienes CUDA
+        main(image_path, yolo_model, recognition_mode='ocr', model=reader)
 
     elif choice in ['2', '3', '4']:
         # Seleccionar modelo
@@ -265,7 +268,7 @@ if __name__ == '__main__':
         print(f"\n✓ Usando modelo: {model_name}\n")
         main(image_path, yolo_model,
              recognition_mode='sklearn',
-             sklearn_model=sklearn_model)
+             model=sklearn_model)
 
     else:
         print("✗ Opción no válida")

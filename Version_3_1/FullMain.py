@@ -9,11 +9,12 @@ import numpy as np
 from platefinder import find_plate
 from segmentation import segment_license_plate, visualize_segmentation, create_segments_display
 from OCR.easyocr import recognize_character
+import easyocr
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
 
-def process_single_image(image_path, model, output_dir):
+def process_single_image(image_path, model, output_dir, reader):
     """Procesa una imagen y guarda los resultados visuales."""
     print(f"\n{'=' * 60}")
     print(f"Procesando: {Path(image_path).name}")
@@ -38,7 +39,7 @@ def process_single_image(image_path, model, output_dir):
     char_confidences = []
 
     for i, segment in enumerate(segments):
-        char, conf = recognize_character(segment, char_position=i)
+        char, conf = recognize_character(reader, segment, char_position=i)
         if char:
             plate_text += char
             char_confidences.append(conf)
@@ -108,6 +109,8 @@ def main():
     output_dir = PROJECT_ROOT / "resultadosv31"
     weights = PROJECT_ROOT / "Version_3_1" / "YOLO" / "best.pt"
 
+    reader = easyocr.Reader(['es', 'en'], gpu=False, verbose=False)
+
     # Validar rutas
     if not weights.exists():
         raise FileNotFoundError(f"Weights not found: {weights}")
@@ -138,7 +141,7 @@ def main():
     for i, image_path in enumerate(image_files, 1):
         print(f"\n[{i}/{len(image_files)}]")
         try:
-            plate_text, confidence = process_single_image(str(image_path), model, output_dir)
+            plate_text, confidence = process_single_image(str(image_path), model, output_dir, reader)
             results.append({
                 'imagen': image_path.name,
                 'matricula': plate_text,

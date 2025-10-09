@@ -3,7 +3,7 @@ import easyocr
 import cv2
 import numpy as np
 
-def recognize_character(segment_image, char_position):
+def recognize_character(reader, segment_image, char_position):
     """
     Reconoce un carácter a partir de una imagen segmentada (100x50).
 
@@ -14,9 +14,6 @@ def recognize_character(segment_image, char_position):
     Returns:
         Tupla: (carácter reconocido, confianza)
     """
-    # Inicializar el lector OCR para español (y opcionalmente inglés, común en matrículas)
-    reader = easyocr.Reader(['es', 'en'], gpu=False, verbose=False)  # Cambiar a gpu=True si tienes CUDA
-
     # Asegurarse de que la imagen está en formato BGR (OpenCV)
     if len(segment_image.shape) == 2:
         segment_image = cv2.cvtColor(segment_image, cv2.COLOR_GRAY2BGR)
