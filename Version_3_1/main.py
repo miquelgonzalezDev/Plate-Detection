@@ -43,7 +43,7 @@ def save_image(image_path, segments, plate_text):
 
 def load_sklearn_models(model):
     """Carga los modelos de sklearn entrenados."""
-    models_dir = PROJECT_ROOT / "Version_3_1" / "models" / "modelos_entrenados"
+    models_dir = PROJECT_ROOT / "Version_3_1" / "models" / "modelos_good"
 
     path = models_dir / f"{model}_model.pkl"
 
@@ -189,12 +189,13 @@ def main(image_path, yolo_model, recognition_mode='ocr', model=None, verbose=Tru
     # Calcular confianza promedio
     avg_confidence = np.mean(char_confidences) if char_confidences else 0.0
 
-    if verbose or saving:
+    if verbose:
         print("-" * 70)
         print(f"✓ Texto final: {plate_text}")
         print(f"✓ Confianza media: {avg_confidence:.2%}")
         print("=" * 70)
 
+    if verbose or saving:
         # Visualización principal
         result_image = visualize_segmentation(image, bbox, segments, binary_plate, segment_coords)
 
@@ -238,7 +239,7 @@ def main(image_path, yolo_model, recognition_mode='ocr', model=None, verbose=Tru
         combined_vertical = cv2.vconcat([result_resized, binary_resized, segments_resized])
         
         if saving: 
-            output_dir = PROJECT_ROOT / "Version_3_1" / "results_rf" 
+            output_dir = PROJECT_ROOT / "Version_3_1" / "results_ocr" 
             output_dir.mkdir(exist_ok=True, parents=True) 
             output_path = output_dir / f"{image_path.stem}_caracteres.jpg" 
             cv2.imwrite(str(output_path), combined_vertical)
@@ -328,6 +329,7 @@ if __name__ == '__main__':
     choice = input("Seleccione una opción (1-4): ").strip()
 
     if choice == '1':
+        model_key = 'ocr'
         # Usar OCR
         # Inicializar el lector OCR para español (y opcionalmente inglés, común en matrículas)
         reader = easyocr.Reader(['es', 'en'], gpu=False, verbose=False)  # Cambiar a gpu=True si tienes CUDA
@@ -388,7 +390,7 @@ if __name__ == '__main__':
     
     if saving:
         # Guardar resumen en archivo de texto
-        summary_file = PROJECT_ROOT / "Version_3_1" / "results_rf"  / "resumen_resultados.txt"
+        summary_file = PROJECT_ROOT / "Version_3_1" / f"results_{model_key}"  / "resumen_resultados.txt"
         with open(summary_file, 'w', encoding='utf-8') as f:
             f.write("RESUMEN DE RECONOCIMIENTO DE MATRÍCULAS\n")
             f.write("=" * 70 + "\n\n")
