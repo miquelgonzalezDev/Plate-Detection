@@ -43,7 +43,7 @@ def save_image(image_path, segments, plate_text):
 
 def load_sklearn_models(model):
     """Carga los modelos de sklearn entrenados."""
-    models_dir = PROJECT_ROOT / "Version_3_1" / "models" / "modelos_entrenados"
+    models_dir = PROJECT_ROOT / "Version_3_1" / "models" / "modelos_good"
 
     path = models_dir / f"{model}_model.pkl"
 
@@ -80,17 +80,25 @@ def recognize_with_sklearn(segment: np.ndarray, model, char_position: int = -1) 
         # Obtener confianza (si el modelo lo soporta)
         confidence = 0.0
         if hasattr(model, 'predict_proba'):
+            # Para modelos con probabilidades (RF, KNN con weights)
             probabilities = model.predict_proba([segment_normalized])[0]
             confidence = float(np.max(probabilities))
         elif hasattr(model, 'decision_function'):
-            # Para SVM
+            # Para SVM: normalizar la función de decisión
             decision = model.decision_function([segment_normalized])[0]
+
+            # Si es multiclase, tomar el máximo
             if isinstance(decision, np.ndarray):
-                confidence = float(np.max(decision))
+                max_decision = float(np.max(decision))
             else:
-                confidence = abs(float(decision))
+                max_decision = float(decision)
+
+            # Normalizar usando sigmoid para convertir a rango [0, 1]
+            # La función sigmoid: 1 / (1 + e^(-x))
+            confidence = 1.0 / (1.0 + np.exp(-max_decision / 1000))  # Escalar para estabilidad
         else:
-            confidence = 1.0  # KNN sin probabilidades
+            # Para KNN básico sin probabilidades
+            confidence = 1.0
 
         return str(prediction), confidence
 
@@ -181,12 +189,13 @@ def main(image_path, yolo_model, recognition_mode='ocr', model=None, verbose=Tru
     # Calcular confianza promedio
     avg_confidence = np.mean(char_confidences) if char_confidences else 0.0
 
-    if verbose or saving:
+    if verbose:
         print("-" * 70)
         print(f"✓ Texto final: {plate_text}")
         print(f"✓ Confianza media: {avg_confidence:.2%}")
         print("=" * 70)
 
+    if verbose or saving:
         # Visualización principal
         result_image = visualize_segmentation(image, bbox, segments, binary_plate, segment_coords)
 
@@ -230,7 +239,7 @@ def main(image_path, yolo_model, recognition_mode='ocr', model=None, verbose=Tru
         combined_vertical = cv2.vconcat([result_resized, binary_resized, segments_resized])
         
         if saving: 
-            output_dir = PROJECT_ROOT / "Version_3_1" / "results" 
+            output_dir = PROJECT_ROOT / "Version_3_1" / "results_ocr" 
             output_dir.mkdir(exist_ok=True, parents=True) 
             output_path = output_dir / f"{image_path.stem}_caracteres.jpg" 
             cv2.imwrite(str(output_path), combined_vertical)
@@ -245,30 +254,67 @@ def main(image_path, yolo_model, recognition_mode='ocr', model=None, verbose=Tru
 
 
 if __name__ == '__main__':
-    # ELEGIR MODO DE RECONOCIMIENTO
+    # Cargar modelo YOLO
+    weights = PROJECT_ROOT / "Version_3_1" / "YOLO" / "best.pt"
+    yolo_model = YOLO(weights)
+
+    # ELEGIR MODO DE FUNCIONAMIENTO
     print("\n" + "=" * 70)
     print("SELECCIONAR MODO DE FUNCIONAMENTO")
     print("=" * 70)
     print("1. Leer una imagen")
     print("2. Leer imagen aleatoria")
     print("3. Leer todas las imagenes")
-    print("4. Random Forest")
     print("=" * 70)
 
-    mode = input("Seleccione una opción (1-4): ").strip()
-
-    # Configuración
-    image_path = PROJECT_ROOT / "fotos2" / "20251009_175540.jpg"
-    weights = PROJECT_ROOT / "Version_3_1" / "YOLO" / "best.pt"
-
-    # Validar rutas
+    mode = input("Seleccione una opción (1-3): ").strip()
     if not Path(weights).exists():
         raise FileNotFoundError(f"Weights not found: {weights}")
-    if not Path(image_path).exists():
-        raise FileNotFoundError(f"Image not found: {image_path}")
+    imagenes = None
 
-    # Cargar modelo YOLO
-    yolo_model = YOLO(weights)
+    if mode == "1":
+        iters = 1
+
+        # Configuración
+        verbose = True
+        saving = False
+        image_path = PROJECT_ROOT / "fotos" / "PRUEBA.jpg"
+
+        if not Path(image_path).exists():
+            raise FileNotFoundError(f"Image not found: {image_path}")
+    
+    elif mode == '2':
+        iters = 1
+
+        # Configuración
+        verbose = True
+        saving = False
+        fotos_dir = PROJECT_ROOT / "fotos"
+        image_extensions = (".jpg", ".jpeg", ".png", ".bmp")
+
+        # Listar todas las imágenes válidas
+        imagenes = [p for p in fotos_dir.iterdir() if p.suffix.lower() in image_extensions]
+
+        # Elegir una aleatoria
+        if imagenes:
+            image_path = random.choice(imagenes)
+    
+    elif mode == '3':
+        # Configuración
+        verbose = False
+        saving = True
+        results = []
+        fotos_dir = PROJECT_ROOT / "fotos"
+        image_extensions = (".jpg", ".jpeg", ".png", ".bmp")
+
+        # Listar todas las imágenes válidas
+        imagenes = [p for p in fotos_dir.iterdir() if p.suffix.lower() in image_extensions]
+
+        iters = len(imagenes)
+    
+    else:
+        print("✗ Opción no válida")
+        exit(1)
 
     # ELEGIR MODO DE RECONOCIMIENTO
     print("\n" + "=" * 70)
@@ -283,13 +329,23 @@ if __name__ == '__main__':
     choice = input("Seleccione una opción (1-4): ").strip()
 
     if choice == '1':
+        model_key = 'ocr'
         # Usar OCR
         # Inicializar el lector OCR para español (y opcionalmente inglés, común en matrículas)
         reader = easyocr.Reader(['es', 'en'], gpu=False, verbose=False)  # Cambiar a gpu=True si tienes CUDA
 
         inicio = time.perf_counter()
 
-        main(image_path, yolo_model, recognition_mode='ocr', model=reader)
+        for i in range(iters):
+            if saving:
+                image_path = imagenes[i]
+            plate_text, confidence = main(image_path, yolo_model, recognition_mode='ocr', model=reader, verbose=verbose, saving=saving)
+            if saving:
+                results.append({
+                    'imagen': image_path.name,
+                    'matricula': plate_text,
+                    'confianza': confidence
+                })
 
     elif choice in ['2', '3', '4']:
         # Seleccionar modelo
@@ -313,13 +369,52 @@ if __name__ == '__main__':
 
         inicio = time.perf_counter()
 
-        main(image_path, yolo_model,
-             recognition_mode='sklearn',
-             model=sklearn_model)
+        for i in range(iters):
+            if saving:
+                image_path = imagenes[i]
+            plate_text, confidence = main(image_path, yolo_model,
+                recognition_mode='sklearn',
+                model=sklearn_model, 
+                verbose=verbose, 
+                saving=saving)
+            if saving:
+                results.append({
+                    'imagen': image_path.name,
+                    'matricula': plate_text,
+                    'confianza': confidence
+                })
 
     else:
         print("✗ Opción no válida")
         exit(1)
     
+    if saving:
+        # Guardar resumen en archivo de texto
+        summary_file = PROJECT_ROOT / "Version_3_1" / f"results_{model_key}"  / "resumen_resultados.txt"
+        with open(summary_file, 'w', encoding='utf-8') as f:
+            f.write("RESUMEN DE RECONOCIMIENTO DE MATRÍCULAS\n")
+            f.write("=" * 70 + "\n\n")
+
+            for result in results:
+                f.write(f"Imagen: {result['imagen']}\n")
+                f.write(f"Matrícula: {result['matricula']}\n")
+                f.write(f"Confianza: {result['confianza']:.2%}\n")
+                f.write("-" * 70 + "\n")
+
+            # Estadísticas
+            successful = [r for r in results if r['matricula'] != 'ERROR']
+            avg_conf = np.mean([r['confianza'] for r in successful]) if successful else 0.0
+
+            f.write(f"\nESTADÍSTICAS:\n")
+            f.write(f"Total procesadas: {len(results)}\n")
+            f.write(f"Exitosas: {len(successful)}\n")
+            f.write(f"Errores: {len(results) - len(successful)}\n")
+            f.write(f"Confianza promedio: {avg_conf:.2%}\n")
+
+        print(f"\n{'=' * 60}")
+        print(f"✓ PROCESO COMPLETADO")
+        print(f"✓ Resumen guardado en: {summary_file}")
+        print(f"{'=' * 60}")
+
     fin = time.perf_counter()
     print(f"⏱️ Tiempo total: {fin - inicio:.2f} segundos")

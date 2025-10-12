@@ -46,7 +46,7 @@ def segment_license_plate(image, bbox, size, num_segments=7):
         x, y, w, h = stats[i, cv2.CC_STAT_LEFT:cv2.CC_STAT_TOP + 3]
         ratio = h / w
         extent = area / float(w * h)
-        if 1.5 < ratio < 6 and area < max_area and (0.15 < extent < 0.75):
+        if 1.5 < ratio < 6 and area < max_area and extent < 0.75:
             valid_components.append({
                 'label': i,
                 'x': x, 'y': y, 'w': w, 'h': h,
